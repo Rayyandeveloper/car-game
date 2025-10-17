@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car-Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        .game {
+            margin-top: -5%;
+            background-image: url(img/marius-matuschzik-5i3Y_IOvUYY-unsplash.jpg);
+            background-size: cover;
+            background-repeat: no-repeat;
+            height: 107vh;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        img {
+            height: 60%;
+            width: 35%;
+            position: absolute;
+            top: 43%;
+            right: -32%;
+            z-index: 3;
+        }
+        .traficLights {
+            height: 50%;
+            width: 30%;
+        }
+        .traficLights > #img1,
+        .traficLights > #img2 {
+            height: 20%;
+            width: 10%;
+            position: absolute;
+            top: 20%;
+            left: 17%;
+            z-index: 1;
+            display: none;
+        }
+        .traficLights > #img3 {
+            height: 20%;
+            width: 10%;
+            position: absolute;
+            top: 20%;
+            left: 17%;
+            z-index: 1;
+            display: block;
+        }
+        .traficLights > .stand {
+            height: 45%;
+            width: 10%;
+            position: absolute;
+            top: 27%;
+            left: 17%;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="game">
+        <h1>Heloo</h1>
+        <img id="car" src="img/—Pngtree—a silver car_20147161.png" alt="">
+        <div class="btns">
+            <button onclick="start()">Start</button>
+            <button onclick="stop()">Stop</button>
+        </div>
+        <div class="traficLights">
+            <img id="img1" src="img/traffic-light.png" alt="">
+            <img id="img2" src="img/red-light.png" alt="">
+            <img id="img3" src="img/green-light.png" alt="">
+            <img class="stand" src="img/arrow-up.png" alt="">
+        </div>
+    </div>
+
+    <script>
+        let car = document.getElementById("car");
+        let right = -32;
+        let interval;
+        let yellow = document.getElementById('img1');
+        let red = document.getElementById('img2');
+        let green = document.getElementById('img3');
+        let currentLight = "green";
+        let set;
+
+        function start (){
+            interval = setInterval(function (){
+                ++right
+                if (right === 120) {
+                    right = -32;
+                }
+                car.style.right = `${right}%`;
+
+                if (right === 60) {
+                    // console.log(currentLight.toUpperCase());
+                    // console.log(currentLight);
+                    if (currentLight == "yellow") {
+                        console.log("Slow down / Be cautiouse");
+                        
+                    }
+                    else if (currentLight == "red") {
+                        console.log("You will be fined.");
+                        
+                    }
+                    else if (currentLight == "green") {
+                        console.log("You are allowed to go");
+                        
+                    }
+                    
+                }
+
+            }, 25)
+        }
+
+        function stop(){
+            clearInterval(interval)
+        }
+
+        function trafficlights (){
+            let lightNum = 0;
+            let trafficInterval;
+            
+            trafficInterval = setInterval(function (){
+                ++lightNum
+
+                if (lightNum > 4 && lightNum < 6){
+                    yellow.style.display = "block";
+                    red.style.display = "none";
+                    green.style.display = "none";
+                    currentLight = "yellow";
+                }
+                else if(lightNum > 8 && lightNum < 10){
+                    yellow.style.display = "none";
+                    red.style.display = "block";
+                    green.style.display = "none";
+                    currentLight = "red";
+                }
+                else if(lightNum > 11 && lightNum < 14){
+
+                    yellow.style.display = "none";
+                    red.style.display = "none";
+                    green.style.display = "block";
+                    currentLight = "green";  
+                    lightNum = 0;
+                }   
+            }, 1000)
+        }
+        
+        trafficlights()
+    </script>
+</body>
+</html>
